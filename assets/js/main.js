@@ -5,6 +5,8 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var hasIO = "IntersectionObserver" in window;
+  var conn = navigator.connection || {};
+  var saveData = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "");
 
   /* ---- Year ---- */
   var yearEl = document.getElementById("year");
@@ -55,8 +57,8 @@
     counters.forEach(function (el) { cObs.observe(el); });
   }
 
-  /* ---- Cinemagraph: lazy-load + play when visible ---- */
-  if (!reduce && hasIO) {
+  /* ---- Cinemagraph: lazy-load + play when visible (skip on data-saver / slow links) ---- */
+  if (!reduce && hasIO && !saveData) {
     var vids = document.querySelectorAll(".cinema__video");
     var loadVideo = function (v) {
       if (v.dataset.loaded) return;
@@ -77,7 +79,10 @@
         } else if (!v.paused) { v.pause(); }
       });
     }, { threshold: 0.25, rootMargin: "200px 0px" });
-    vids.forEach(function (v) { vObs.observe(v); });
+    // Defer video loading until after first load so it never competes with the LCP poster
+    var startCinema = function () { vids.forEach(function (v) { vObs.observe(v); }); };
+    if (document.readyState === "complete") startCinema();
+    else window.addEventListener("load", function () { setTimeout(startCinema, 150); });
   }
 
   /* ---- Nav / scroll rail / parallax (single rAF) ---- */
@@ -127,32 +132,6 @@
       });
       el.addEventListener("pointerleave", function () { el.style.transform = ""; });
     });
-  }
-
-  /* ---- Custom cursor ---- */
-  if (finePointer && !reduce) {
-    var cursor = document.querySelector(".cursor");
-    var dot = document.querySelector(".cursor__dot");
-    var ring = document.querySelector(".cursor__ring");
-    if (cursor && dot && ring) {
-      var mx = 0, my = 0, rx = 0, ry = 0, raf;
-      window.addEventListener("pointermove", function (e) {
-        mx = e.clientX; my = e.clientY;
-        cursor.style.opacity = "1";
-        dot.style.transform = "translate(" + mx + "px," + my + "px) translate(-50%,-50%)";
-        if (!raf) raf = requestAnimationFrame(followRing);
-      });
-      var followRing = function () {
-        rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-        ring.style.transform = "translate(" + rx + "px," + ry + "px) translate(-50%,-50%)";
-        if (Math.abs(mx - rx) > 0.3 || Math.abs(my - ry) > 0.3) raf = requestAnimationFrame(followRing);
-        else raf = null;
-      };
-      document.querySelectorAll("a, button, [data-magnetic]").forEach(function (el) {
-        el.addEventListener("pointerenter", function () { cursor.classList.add("is-active"); });
-        el.addEventListener("pointerleave", function () { cursor.classList.remove("is-active"); });
-      });
-    }
   }
 
   /* ---- Mobile menu ---- */

@@ -33,8 +33,6 @@
     <div class="bg-grain"></div>
     <div class="bg-vignette"></div>
   </div>
-  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
-
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Nav -->
@@ -113,7 +111,7 @@
 
         <div class="hero__media anim">
           <figure class="cinema cinema--hero" data-parallax="-0.05">
-            <img class="cinema__poster" src="./assets/img/hero.webp" alt="A visionary technologist rim-lit in lime and violet, surrounded by swirling data" width="1280" height="720" fetchpriority="high" />
+            <img class="cinema__poster" src="./assets/img/hero.webp" alt="A visionary technologist rim-lit in lime and violet, surrounded by swirling data" width="1280" height="720" fetchpriority="high" decoding="async" />
             <video class="cinema__video" muted loop playsinline preload="none"
                    poster="./assets/img/hero.webp"
                    data-webm="./assets/video/hero.webm" data-mp4="./assets/video/hero.mp4"></video>
@@ -306,8 +304,10 @@
       </header>
       <div class="work__grid" data-stagger>
         <article class="case case--feature anim">
-          <div class="case__media" data-parallax="-0.04">
-            <img src="./assets/img/labs.webp" alt="Abstract neural data sculpture" loading="lazy" width="800" height="800" />
+          <div class="case__media cinema" data-parallax="-0.04">
+            <img class="cinema__poster" src="./assets/img/labs.webp" alt="Abstract neural data sculpture" loading="lazy" decoding="async" width="800" height="800" />
+            <video class="cinema__video" muted loop playsinline preload="none" poster="./assets/img/labs.webp"
+                   data-webm="./assets/video/labs.webm" data-mp4="./assets/video/labs.mp4"></video>
           </div>
           <div class="case__body">
             <span class="case__tag">Venture · Agents</span>
