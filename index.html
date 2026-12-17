@@ -5,10 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TribeLabz — Where the frontier gets built</title>
   <meta name="description" content="TribeLabz is a collective of the world's sharpest AI talent — and the labs where they build the products shaping what's next. Join the Tribe, or hire from it." />
-  <meta name="theme-color" content="#07080A" />
+  <meta name="theme-color" content="#060709" />
   <meta name="color-scheme" content="dark" />
 
-  <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TribeLabz — Where the frontier gets built" />
   <meta property="og:description" content="A collective of elite AI talent, and the labs where they build what's next." />
@@ -20,25 +19,30 @@
   <link rel="preload" href="./assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" href="./assets/img/hero.webp" />
   <link rel="stylesheet" href="./assets/css/styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <!-- Ambient background layers -->
+  <!-- Scroll progress rail -->
+  <div class="scroll-rail" aria-hidden="true"><span class="scroll-rail__fill" id="scrollFill"></span></div>
+
+  <!-- Ambient background -->
   <div class="bg-fx" aria-hidden="true">
-    <div class="bg-mesh"></div>
+    <div class="bg-bloom bg-bloom--violet" data-parallax="0.04"></div>
+    <div class="bg-bloom bg-bloom--lime" data-parallax="-0.03"></div>
     <div class="bg-grid"></div>
     <div class="bg-grain"></div>
+    <div class="bg-vignette"></div>
   </div>
-  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
 
-  <!-- Skip link for a11y -->
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Nav -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a class="brand" href="#top" aria-label="TribeLabz home">
+      <a class="brand" href="#top" aria-label="TribeLabz home" data-magnetic>
         <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
             <path d="M16 2 L30 26 H2 Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
             <circle cx="16" cy="2" r="2.6" fill="currentColor"/>
             <circle cx="30" cy="26" r="2.6" fill="currentColor"/>
@@ -50,15 +54,15 @@
       </a>
 
       <nav class="nav__links" aria-label="Primary">
-        <a href="#tribe">Tribe</a>
-        <a href="#labs">Labs</a>
-        <a href="#work">Work</a>
-        <a href="#process">Process</a>
+        <a href="#tribe"><span>Tribe</span></a>
+        <a href="#labs"><span>Labs</span></a>
+        <a href="#work"><span>Work</span></a>
+        <a href="#process"><span>Process</span></a>
       </nav>
 
       <div class="nav__actions">
-        <a href="#hire" class="btn btn--ghost">Hire talent</a>
-        <a href="#join" class="btn btn--solid">Join the Tribe</a>
+        <a href="#hire" class="btn btn--ghost" data-magnetic>Hire talent</a>
+        <a href="#join" class="btn btn--solid" data-magnetic>Join the Tribe</a>
       </div>
 
       <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -80,66 +84,85 @@
 
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__content">
-        <div class="eyebrow reveal"><span class="eyebrow__dot"></span> AI Talent Collective &times; Venture Labs</div>
-        <h1 class="hero__title reveal" id="hero-title">
-          Where the <span class="grad-text">frontier</span><br> gets built.
-        </h1>
-        <p class="hero__sub reveal">
-          TribeLabz is a collective of the world's sharpest AI talent — and the
-          labs where they build the products shaping what&rsquo;s next. One tribe.
-          Zero average.
-        </p>
-        <div class="hero__cta reveal">
-          <a href="#join" class="btn btn--solid btn--lg">Join the Tribe <span class="btn__arrow">&rarr;</span></a>
-          <a href="#hire" class="btn btn--ghost btn--lg">Hire from the Tribe</a>
+      <div class="hero__grid">
+        <div class="hero__lead">
+          <div class="meta-row anim">
+            <span class="meta-idx">(01)</span>
+            <span class="meta-label">AI Talent Collective &times; Venture Labs</span>
+          </div>
+          <h1 class="hero__title" id="hero-title">
+            <span class="mask"><span class="mask-i">Where the</span></span>
+            <span class="mask"><span class="mask-i"><em class="grad-text">frontier</em></span></span>
+            <span class="mask"><span class="mask-i">gets built.</span></span>
+          </h1>
+          <p class="hero__sub anim">
+            TribeLabz is a collective of the world's sharpest AI talent — and the
+            labs where they build the products shaping what&rsquo;s next.
+            <strong>One tribe. Zero average.</strong>
+          </p>
+          <div class="hero__cta anim">
+            <a href="#join" class="btn btn--solid btn--lg" data-magnetic>Join the Tribe <span class="btn__arrow">&rarr;</span></a>
+            <a href="#hire" class="btn btn--ghost btn--lg" data-magnetic>Hire from the Tribe</a>
+          </div>
+          <div class="hero__stats" data-stagger>
+            <div class="stat-chip anim"><strong data-count="2400" data-suffix="+">0</strong><span>vetted builders</span></div>
+            <div class="stat-chip anim"><strong data-count="38" data-suffix="">0</strong><span>ventures shipped</span></div>
+            <div class="stat-chip anim"><strong data-count="4" data-suffix="/5">0</strong><span>frontier labs partner</span></div>
+          </div>
         </div>
-        <div class="hero__stats reveal">
-          <div class="stat-chip"><strong data-count="2400" data-suffix="+">0</strong><span>vetted builders</span></div>
-          <div class="stat-chip"><strong data-count="38" data-suffix="">0</strong><span>ventures shipped</span></div>
-          <div class="stat-chip"><strong data-count="4" data-suffix="/5">0</strong><span>frontier labs partner</span></div>
+
+        <div class="hero__media anim">
+          <figure class="cinema cinema--hero" data-parallax="-0.05">
+            <img class="cinema__poster" src="./assets/img/hero.webp" alt="A visionary technologist rim-lit in lime and violet, surrounded by swirling data" width="1280" height="720" fetchpriority="high" />
+            <video class="cinema__video" muted loop playsinline preload="none"
+                   poster="./assets/img/hero.webp"
+                   data-webm="./assets/video/hero.webm" data-mp4="./assets/video/hero.mp4"></video>
+            <span class="cinema__scan" aria-hidden="true"></span>
+          </figure>
+          <div class="float-card float-card--a" data-parallax="0.08">
+            <span class="float-card__k">live</span>
+            <span class="float-card__v">14 teams hiring</span>
+          </div>
+          <div class="float-card float-card--b" data-parallax="0.05">
+            <span class="float-card__k">avg. match</span>
+            <span class="float-card__v">72 hours</span>
+          </div>
         </div>
       </div>
-      <div class="hero__visual reveal">
-        <div class="hero__img-frame">
-          <img src="./assets/img/hero.webp" alt="A visionary technologist rim-lit in lime and violet, surrounded by swirling data particles" width="1280" height="720" fetchpriority="high" />
-          <div class="hero__img-glow"></div>
-        </div>
-        <div class="float-card float-card--a">
-          <span class="float-card__k">live</span>
-          <span class="float-card__v">14 teams hiring</span>
-        </div>
-        <div class="float-card float-card--b">
-          <span class="float-card__k">avg. match</span>
-          <span class="float-card__v">72 hours</span>
-        </div>
-      </div>
+
+      <a class="scroll-cue" href="#tribe" aria-label="Scroll to explore">
+        <span>Scroll</span>
+        <span class="scroll-cue__line"></span>
+      </a>
     </section>
 
-    <!-- MARQUEE / TRUST -->
+    <!-- TRUST / MARQUEE -->
     <section class="trust" aria-label="Trusted by">
-      <p class="trust__label">Shipping alongside teams building at the frontier</p>
+      <p class="trust__label anim">Shipping alongside teams building at the frontier</p>
       <div class="marquee" aria-hidden="true">
         <div class="marquee__track">
-          <span>NEBULA AI</span><span>·</span><span>HELIXFORGE</span><span>·</span><span>QUANTA LABS</span><span>·</span>
-          <span>VANTA SYSTEMS</span><span>·</span><span>OBSIDIAN</span><span>·</span><span>NORTHWIND</span><span>·</span>
-          <span>AXIOM</span><span>·</span><span>PRISM</span><span>·</span>
-          <span>NEBULA AI</span><span>·</span><span>HELIXFORGE</span><span>·</span><span>QUANTA LABS</span><span>·</span>
-          <span>VANTA SYSTEMS</span><span>·</span><span>OBSIDIAN</span><span>·</span><span>NORTHWIND</span><span>·</span>
-          <span>AXIOM</span><span>·</span><span>PRISM</span><span>·</span>
+          <span>NEBULA AI</span><i>&loz;</i><span>HELIXFORGE</span><i>&loz;</i><span>QUANTA LABS</span><i>&loz;</i>
+          <span>VANTA SYSTEMS</span><i>&loz;</i><span>OBSIDIAN</span><i>&loz;</i><span>NORTHWIND</span><i>&loz;</i>
+          <span>AXIOM</span><i>&loz;</i><span>PRISM</span><i>&loz;</i>
+          <span>NEBULA AI</span><i>&loz;</i><span>HELIXFORGE</span><i>&loz;</i><span>QUANTA LABS</span><i>&loz;</i>
+          <span>VANTA SYSTEMS</span><i>&loz;</i><span>OBSIDIAN</span><i>&loz;</i><span>NORTHWIND</span><i>&loz;</i>
+          <span>AXIOM</span><i>&loz;</i><span>PRISM</span><i>&loz;</i>
         </div>
       </div>
     </section>
 
-    <!-- TWO PILLARS -->
-    <section class="pillars" id="tribe" aria-labelledby="pillars-title">
-      <div class="section-head reveal">
-        <span class="section-kicker">Two halves of one engine</span>
-        <h2 class="section-title" id="pillars-title">A talent network with a <span class="grad-text">build</span> habit.</h2>
-      </div>
-      <div class="pillars__grid">
-        <article class="pillar reveal">
-          <div class="pillar__num">01</div>
+    <!-- PILLARS -->
+    <section class="section pillars" id="tribe" aria-labelledby="pillars-title">
+      <header class="section-head">
+        <div class="meta-row anim"><span class="meta-idx">(02)</span><span class="meta-label">The Engine</span></div>
+        <h2 class="section-title" id="pillars-title">
+          <span class="mask"><span class="mask-i">A talent network with</span></span>
+          <span class="mask"><span class="mask-i">a <em class="grad-text">build</em> habit.</span></span>
+        </h2>
+      </header>
+      <div class="pillars__grid" data-stagger>
+        <article class="pillar anim">
+          <div class="pillar__top"><span class="pillar__num">01</span><span class="pillar__tag">Talent</span></div>
           <h3>The Tribe</h3>
           <p>A hand-vetted collective of AI engineers, researchers, designers and operators.
             Top 1% only. Companies plug into on-demand talent that already ships at the frontier —
@@ -149,10 +172,10 @@
             <li>Matched in days, not months</li>
             <li>Fractional, contract, or full-time</li>
           </ul>
-          <a href="#join" class="link-arrow">Explore the Tribe <span>&rarr;</span></a>
+          <a href="#join" class="link-arrow" data-magnetic>Explore the Tribe <span>&rarr;</span></a>
         </article>
-        <article class="pillar reveal" id="labs">
-          <div class="pillar__num">02</div>
+        <article class="pillar anim" id="labs">
+          <div class="pillar__top"><span class="pillar__num">02</span><span class="pillar__tag">Studio</span></div>
           <h3>The Labs</h3>
           <p>Our in-house venture studio, where the Tribe builds real products — not demos.
             AI-native tools, internal platforms, and 0-to-1 ventures, taken from a blank repo
@@ -160,44 +183,48 @@
           <ul class="pillar__list">
             <li>0-to-1 product sprints</li>
             <li>Applied research, shipped</li>
-            <li>Co-build & venture partnerships</li>
+            <li>Co-build &amp; venture partnerships</li>
           </ul>
-          <a href="#work" class="link-arrow">See what we build <span>&rarr;</span></a>
+          <a href="#work" class="link-arrow" data-magnetic>See what we build <span>&rarr;</span></a>
         </article>
       </div>
     </section>
 
     <!-- STATS BAND -->
-    <section class="statsband" aria-label="By the numbers">
-      <div class="statsband__item reveal"><strong data-count="2400" data-suffix="+">0</strong><span>Builders in the network</span></div>
-      <div class="statsband__item reveal"><strong data-count="72" data-suffix="h">0</strong><span>Median time to match</span></div>
-      <div class="statsband__item reveal"><strong data-count="38" data-suffix="">0</strong><span>Ventures shipped from Labs</span></div>
-      <div class="statsband__item reveal"><strong data-count="96" data-suffix="%">0</strong><span>Client re-engagement rate</span></div>
+    <section class="statsband" aria-label="By the numbers" data-stagger>
+      <div class="statsband__item anim"><strong data-count="2400" data-suffix="+">0</strong><span>Builders in the network</span></div>
+      <div class="statsband__item anim"><strong data-count="72" data-suffix="h">0</strong><span>Median time to match</span></div>
+      <div class="statsband__item anim"><strong data-count="38" data-suffix="">0</strong><span>Ventures shipped from Labs</span></div>
+      <div class="statsband__item anim"><strong data-count="96" data-suffix="%">0</strong><span>Client re-engagement rate</span></div>
     </section>
 
     <!-- PROCESS -->
-    <section class="process" id="process" aria-labelledby="process-title">
-      <div class="section-head reveal">
-        <span class="section-kicker">How it works</span>
-        <h2 class="section-title" id="process-title">From signal to <span class="grad-text">shipped</span>.</h2>
-      </div>
-      <div class="process__steps">
-        <div class="step reveal">
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <header class="section-head">
+        <div class="meta-row anim"><span class="meta-idx">(03)</span><span class="meta-label">How it works</span></div>
+        <h2 class="section-title" id="process-title">
+          <span class="mask"><span class="mask-i">From signal to</span></span>
+          <span class="mask"><span class="mask-i"><em class="grad-text">shipped</em>.</span></span>
+        </h2>
+      </header>
+      <div class="process__track"><span class="process__line"></span></div>
+      <div class="process__steps" data-stagger>
+        <div class="step anim">
           <div class="step__index">01</div>
           <h3>Tell us the mission</h3>
           <p>Share the problem, the stack, the stakes. No 40-field forms — a conversation with people who've built it before.</p>
         </div>
-        <div class="step reveal">
+        <div class="step anim">
           <div class="step__index">02</div>
           <h3>Meet your tribe</h3>
           <p>We match you with builders whose work samples already prove the exact capability you need. You meet them in days.</p>
         </div>
-        <div class="step reveal">
+        <div class="step anim">
           <div class="step__index">03</div>
           <h3>Build in the open</h3>
           <p>Embedded with your team or running autonomously from Labs — shipping in weekly increments you can actually see.</p>
         </div>
-        <div class="step reveal">
+        <div class="step anim">
           <div class="step__index">04</div>
           <h3>Scale the win</h3>
           <p>Keep the squad, grow it, or spin a Labs venture out of it. The tribe scales with your ambition.</p>
@@ -206,58 +233,80 @@
     </section>
 
     <!-- THE TRIBE / PEOPLE -->
-    <section class="people" aria-labelledby="people-title">
-      <div class="section-head reveal">
-        <span class="section-kicker">Meet a few of the tribe</span>
-        <h2 class="section-title" id="people-title">The <span class="grad-text">1%</span> who actually ship.</h2>
-        <p class="section-lede">Characters, not CVs. These are archetypes of the people inside TribeLabz —
+    <section class="section people" aria-labelledby="people-title">
+      <header class="section-head">
+        <div class="meta-row anim"><span class="meta-idx">(04)</span><span class="meta-label">Meet a few of the tribe</span></div>
+        <h2 class="section-title" id="people-title">
+          <span class="mask"><span class="mask-i">The <em class="grad-text">1%</em> who</span></span>
+          <span class="mask"><span class="mask-i">actually ship.</span></span>
+        </h2>
+        <p class="section-lede anim">Characters, not CVs. These are archetypes of the people inside TribeLabz —
           the ones frontier teams fight to work with.</p>
-      </div>
-      <div class="people__grid">
-        <figure class="person reveal">
-          <div class="person__img"><img src="./assets/img/tribe-1.webp" alt="Portrait of an AI architect" loading="lazy" width="640" height="800" /></div>
+      </header>
+      <div class="people__grid" data-stagger>
+        <figure class="person anim">
+          <div class="cinema person__img">
+            <img class="cinema__poster" src="./assets/img/tribe-1.webp" alt="Portrait of an AI architect" loading="lazy" width="640" height="800" />
+            <video class="cinema__video" muted loop playsinline preload="none" poster="./assets/img/tribe-1.webp"
+                   data-webm="./assets/video/tribe-1.webm" data-mp4="./assets/video/tribe-1.mp4"></video>
+          </div>
           <figcaption>
             <span class="person__role">The Architect</span>
-            <span class="person__name">Systems & ML infra</span>
+            <span class="person__name">Systems &amp; ML infra</span>
             <p>Designs the backbone — training pipelines, eval harnesses, the stuff that has to not break at 3am.</p>
           </figcaption>
         </figure>
-        <figure class="person reveal">
-          <div class="person__img"><img src="./assets/img/tribe-2.webp" alt="Portrait of an AI product engineer" loading="lazy" width="640" height="800" /></div>
+        <figure class="person anim">
+          <div class="cinema person__img">
+            <img class="cinema__poster" src="./assets/img/tribe-2.webp" alt="Portrait of an AI product engineer" loading="lazy" width="640" height="800" />
+            <video class="cinema__video" muted loop playsinline preload="none" poster="./assets/img/tribe-2.webp"
+                   data-webm="./assets/video/tribe-2.webm" data-mp4="./assets/video/tribe-2.mp4"></video>
+          </div>
           <figcaption>
             <span class="person__role">The Builder</span>
-            <span class="person__name">Full-stack & agents</span>
+            <span class="person__name">Full-stack &amp; agents</span>
             <p>Turns research into product. Ships agentic features to real users while others are still scoping.</p>
           </figcaption>
         </figure>
-        <figure class="person reveal">
-          <div class="person__img"><img src="./assets/img/tribe-3.webp" alt="Portrait of an AI research lead" loading="lazy" width="640" height="800" /></div>
+        <figure class="person anim">
+          <div class="cinema person__img">
+            <img class="cinema__poster" src="./assets/img/tribe-3.webp" alt="Portrait of an AI research lead" loading="lazy" width="640" height="800" />
+            <video class="cinema__video" muted loop playsinline preload="none" poster="./assets/img/tribe-3.webp"
+                   data-webm="./assets/video/tribe-3.webm" data-mp4="./assets/video/tribe-3.mp4"></video>
+          </div>
           <figcaption>
             <span class="person__role">The Researcher</span>
             <span class="person__name">Applied research</span>
             <p>Lives on the edge of the literature and drags the useful parts into production.</p>
           </figcaption>
         </figure>
-        <figure class="person reveal">
-          <div class="person__img"><img src="./assets/img/tribe-4.webp" alt="Portrait of a founding operator" loading="lazy" width="640" height="800" /></div>
+        <figure class="person anim">
+          <div class="cinema person__img">
+            <img class="cinema__poster" src="./assets/img/tribe-4.webp" alt="Portrait of a founding operator" loading="lazy" width="640" height="800" />
+            <video class="cinema__video" muted loop playsinline preload="none" poster="./assets/img/tribe-4.webp"
+                   data-webm="./assets/video/tribe-4.webm" data-mp4="./assets/video/tribe-4.mp4"></video>
+          </div>
           <figcaption>
             <span class="person__role">The Operator</span>
-            <span class="person__name">0-to-1 & GTM</span>
+            <span class="person__name">0-to-1 &amp; GTM</span>
             <p>Founder-grade. Finds the wedge, builds the loop, and knows when to kill a feature.</p>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- WORK / LABS VENTURES -->
-    <section class="work" id="work" aria-labelledby="work-title">
-      <div class="section-head reveal">
-        <span class="section-kicker">From the Labs</span>
-        <h2 class="section-title" id="work-title">Proof, not <span class="grad-text">pitch decks</span>.</h2>
-      </div>
-      <div class="work__grid">
-        <article class="case case--feature reveal">
-          <div class="case__media">
+    <!-- WORK -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <header class="section-head">
+        <div class="meta-row anim"><span class="meta-idx">(05)</span><span class="meta-label">From the Labs</span></div>
+        <h2 class="section-title" id="work-title">
+          <span class="mask"><span class="mask-i">Proof, not</span></span>
+          <span class="mask"><span class="mask-i"><em class="grad-text">pitch decks</em>.</span></span>
+        </h2>
+      </header>
+      <div class="work__grid" data-stagger>
+        <article class="case case--feature anim">
+          <div class="case__media" data-parallax="-0.04">
             <img src="./assets/img/labs.webp" alt="Abstract neural data sculpture" loading="lazy" width="800" height="800" />
           </div>
           <div class="case__body">
@@ -272,7 +321,7 @@
           </div>
         </article>
 
-        <article class="case reveal">
+        <article class="case anim">
           <span class="case__tag">Co-build · Infra</span>
           <h3>Eval platform for a model lab</h3>
           <p>A four-person tribe embedded with a frontier lab to build the eval + red-team
@@ -283,7 +332,7 @@
           </div>
         </article>
 
-        <article class="case reveal">
+        <article class="case anim">
           <span class="case__tag">Talent · Scale</span>
           <h3>Scaling an AI-native fintech</h3>
           <p>From one fractional lead to a full embedded squad of eight as the product found
@@ -296,25 +345,32 @@
       </div>
     </section>
 
-    <!-- TESTIMONIAL -->
-    <section class="quote" aria-label="What partners say">
-      <blockquote class="reveal">
-        <p>&ldquo;TribeLabz is the only &lsquo;talent&rsquo; partner that actually ships.
-          We asked for one engineer and got a tribe that shipped the feature our own
-          roadmap had punted for two quarters.&rdquo;</p>
-        <footer><span class="quote__name">VP Engineering</span> · frontier AI lab</footer>
+    <!-- QUOTE -->
+    <section class="section quote" aria-label="What partners say">
+      <blockquote>
+        <p class="quote__text">
+          <span class="mask"><span class="mask-i">&ldquo;TribeLabz is the only &lsquo;talent&rsquo;</span></span>
+          <span class="mask"><span class="mask-i">partner that actually ships. We asked</span></span>
+          <span class="mask"><span class="mask-i">for one engineer and got a tribe that</span></span>
+          <span class="mask"><span class="mask-i">shipped what our roadmap punted.&rdquo;</span></span>
+        </p>
+        <footer class="anim"><span class="quote__name">VP Engineering</span> · frontier AI lab</footer>
       </blockquote>
     </section>
 
     <!-- CTA -->
-    <section class="cta" id="join" aria-labelledby="cta-title">
-      <div class="cta__panel reveal">
-        <h2 id="cta-title">Join the tribe.<br>Or build with it.</h2>
+    <section class="section cta" id="join" aria-labelledby="cta-title">
+      <div class="cta__panel anim">
+        <div class="cta__glow" aria-hidden="true"></div>
+        <h2 id="cta-title">
+          <span class="mask"><span class="mask-i">Join the tribe.</span></span>
+          <span class="mask"><span class="mask-i">Or build with it.</span></span>
+        </h2>
         <p>Whether you're the 1% looking for your next frontier problem, or a team that needs
           to ship one — this is where it starts.</p>
         <div class="cta__actions">
-          <a href="#join" class="btn btn--solid btn--lg">Apply to the Tribe <span class="btn__arrow">&rarr;</span></a>
-          <a href="#hire" class="btn btn--ghost btn--lg" id="hire">Hire talent</a>
+          <a href="#join" class="btn btn--solid btn--lg" data-magnetic>Apply to the Tribe <span class="btn__arrow">&rarr;</span></a>
+          <a href="#hire" class="btn btn--ghost btn--lg" id="hire" data-magnetic>Hire talent</a>
         </div>
       </div>
     </section>
@@ -322,11 +378,12 @@
 
   <!-- FOOTER -->
   <footer class="footer" id="about">
+    <div class="footer__wordmark" aria-hidden="true">TRIBELABZ</div>
     <div class="footer__top">
       <div class="footer__brand">
         <a class="brand" href="#top" aria-label="TribeLabz home">
           <span class="brand__mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
               <path d="M16 2 L30 26 H2 Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
               <circle cx="16" cy="2" r="2.6" fill="currentColor"/>
               <circle cx="30" cy="26" r="2.6" fill="currentColor"/>
