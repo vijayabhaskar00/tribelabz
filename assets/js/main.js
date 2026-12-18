@@ -8,6 +8,12 @@
   var conn = navigator.connection || {};
   var saveData = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "");
 
+  /* Native CSS scroll-driven animations? If so, let the compositor own
+     reveals / parallax / the progress rail (off main thread = faster + smoother).
+     JS stays the fallback for browsers without support (e.g. Safari). */
+  var sda = !reduce && !!(window.CSS && CSS.supports && CSS.supports("animation-timeline", "view()"));
+  if (sda) document.documentElement.classList.add("sda");
+
   /* ---- Year ---- */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -25,7 +31,7 @@
   var reveals = document.querySelectorAll(".anim, .mask, .process__track");
   if (reduce || !hasIO) {
     reveals.forEach(function (el) { el.classList.add("is-in"); });
-  } else {
+  } else if (!sda) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
@@ -87,8 +93,8 @@
 
   /* ---- Nav / scroll rail / parallax (single rAF) ---- */
   var nav = document.getElementById("nav");
-  var fill = document.getElementById("scrollFill");
-  var parallaxEls = [].map.call(document.querySelectorAll("[data-parallax]"), function (el) {
+  var fill = sda ? null : document.getElementById("scrollFill");
+  var parallaxEls = sda ? [] : [].map.call(document.querySelectorAll("[data-parallax]"), function (el) {
     return { el: el, speed: parseFloat(el.getAttribute("data-parallax")) || 0 };
   });
   var ticking = false;

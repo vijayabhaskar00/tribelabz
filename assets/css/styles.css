@@ -330,6 +330,162 @@ em { font-style: normal; }
   .hero__stats { gap: 24px; }
   .footer__cols { grid-template-columns: 1fr 1fr; }
 }
+/* ============================================================
+   SCROLL-DRIVEN ANIMATIONS — compositor-driven, zero extra JS.
+   Native CSS timelines (view() / scroll()). Active only where
+   supported and when <html> carries .sda (added by JS unless the
+   user prefers reduced motion). Everywhere else, the JS
+   IntersectionObserver reveal + rAF parallax/rail is the fallback.
+   ============================================================ */
+@supports (animation-timeline: view()) {
+
+  /* Scroll progress rail — mapped to whole-document scroll */
+  .sda .scroll-rail__fill {
+    transform: scaleX(0);
+    animation: sda-rail linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes sda-rail { to { transform: scaleX(1); } }
+
+  /* Generic reveal: fade + rise as the element enters the viewport.
+     Scroll drives progress; ease-out shapes it so it never feels mechanical. */
+  .sda .anim {
+    opacity: 0;
+    transform: translateY(28px);
+    animation: sda-reveal both;
+    animation-timeline: view();
+    animation-range: entry 4% cover 33%;
+    animation-timing-function: var(--ease-out);
+  }
+  @keyframes sda-reveal { to { opacity: 1; transform: none; } }
+
+  /* Masked kinetic lines (headings, quote) rise from their clip */
+  .sda .mask-i {
+    transform: translateY(115%);
+    animation: sda-mask both;
+    animation-timeline: view();
+    animation-range: entry 2% cover 34%;
+    animation-timing-function: var(--ease-out);
+  }
+  @keyframes sda-mask { to { transform: none; } }
+
+  /* Left-to-right stagger inside row grids (later columns resolve a touch later) */
+  .sda .pillars__grid > .anim:nth-child(2),
+  .sda .work__grid > .anim:nth-child(2) { animation-range: entry 8% cover 37%; }
+  .sda .process__steps > .anim:nth-child(2),
+  .sda .people__grid > .anim:nth-child(2),
+  .sda .statsband > .anim:nth-child(2),
+  .sda .hero__stats > .anim:nth-child(2) { animation-range: entry 8% cover 36%; }
+  .sda .process__steps > .anim:nth-child(3),
+  .sda .people__grid > .anim:nth-child(3),
+  .sda .statsband > .anim:nth-child(3),
+  .sda .hero__stats > .anim:nth-child(3) { animation-range: entry 11% cover 39%; }
+  .sda .process__steps > .anim:nth-child(4),
+  .sda .people__grid > .anim:nth-child(4),
+  .sda .statsband > .anim:nth-child(4) { animation-range: entry 14% cover 42%; }
+
+  /* People cards rise a little further for depth */
+  .sda .person.anim { transform: translateY(42px); }
+
+  /* Line-by-line cadence for multi-line headings + the pull-quote */
+  .sda .section-title .mask:nth-child(2) .mask-i { animation-range: entry 6% cover 38%; }
+  .sda .quote__text .mask:nth-child(2) .mask-i { animation-range: entry 7% cover 39%; }
+  .sda .quote__text .mask:nth-child(3) .mask-i { animation-range: entry 10% cover 42%; }
+  .sda .quote__text .mask:nth-child(4) .mask-i { animation-range: entry 13% cover 45%; }
+
+  /* Hero media parallax — travels through its entire visible life (linear = constant) */
+  .sda .cinema--hero {
+    will-change: transform;
+    animation: sda-rise linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+  @keyframes sda-rise { from { transform: translateY(36px); } to { transform: translateY(-36px); } }
+
+  .sda .float-card--a {
+    animation: sda-drift-a linear both;
+    animation-timeline: view(); animation-range: cover;
+  }
+  @keyframes sda-drift-a { from { transform: translateY(-28px); } to { transform: translateY(28px); } }
+  .sda .float-card--b {
+    animation: sda-drift-b linear both;
+    animation-timeline: view(); animation-range: cover;
+  }
+  @keyframes sda-drift-b { from { transform: translateY(24px); } to { transform: translateY(-24px); } }
+
+  /* Feature-case media gets the same slow parallax */
+  .sda .case--feature .case__media.cinema {
+    animation: sda-rise-sm linear both;
+    animation-timeline: view(); animation-range: cover;
+  }
+  @keyframes sda-rise-sm { from { transform: translateY(22px); } to { transform: translateY(-22px); } }
+
+  /* Ambient blooms drift slowly across the full page scroll */
+  .sda .bg-bloom--violet {
+    animation: sda-bloomA linear both; animation-timeline: scroll(root block);
+  }
+  @keyframes sda-bloomA { to { transform: translate3d(5vw, 13vh, 0); } }
+  .sda .bg-bloom--lime {
+    animation: sda-bloomB linear both; animation-timeline: scroll(root block);
+  }
+  @keyframes sda-bloomB { to { transform: translate3d(-6vw, -9vh, 0); } }
+
+  /* Hero scroll cue fades the instant the page starts to move */
+  .sda .scroll-cue {
+    animation: sda-cue linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 12%;
+  }
+  @keyframes sda-cue {
+    from { opacity: 1; transform: translateX(-50%); }
+    to   { opacity: 0; transform: translateX(-50%) translateY(14px); }
+  }
+
+  /* Process connector line draws as the steps scroll through */
+  .sda .process__line {
+    transform: scaleX(0); transition: none;
+    animation: sda-line both;
+    animation-timeline: view();
+    animation-range: cover 5% cover 55%;
+    animation-timing-function: var(--ease-out);
+  }
+  @keyframes sda-line { to { transform: scaleX(1); } }
+
+  /* Giant footer wordmark lifts and settles in */
+  .sda .footer__wordmark {
+    animation: sda-wordmark both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 46%;
+    animation-timing-function: var(--ease-out);
+  }
+  @keyframes sda-wordmark {
+    from { opacity: 0; transform: translateY(68px) scale(.93); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* --- Hero plays a one-time, time-based entrance on load (not scroll-linked) --- */
+  .sda .hero .anim {
+    animation: sda-reveal .85s var(--ease-out) both;
+    animation-timeline: auto;
+    animation-range: normal;
+  }
+  .sda .hero .mask-i {
+    animation: sda-mask .95s var(--ease-out) both;
+    animation-timeline: auto;
+    animation-range: normal;
+  }
+  .sda .hero .meta-row.anim { animation-delay: 0s; }
+  .sda .hero__media.anim { animation-delay: .2s; }
+  .sda .hero__title .mask:nth-child(1) .mask-i { animation-delay: .06s; }
+  .sda .hero__title .mask:nth-child(2) .mask-i { animation-delay: .17s; }
+  .sda .hero__title .mask:nth-child(3) .mask-i { animation-delay: .28s; }
+  .sda .hero__sub.anim { animation-delay: .34s; }
+  .sda .hero__cta.anim { animation-delay: .42s; }
+  .sda .hero__stats > .anim { animation-delay: .5s; }
+  .sda .hero__stats > .anim:nth-child(2) { animation-delay: .56s; }
+  .sda .hero__stats > .anim:nth-child(3) { animation-delay: .62s; }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
@@ -337,4 +493,13 @@ em { font-style: normal; }
   .mask-i { transform: none; }
   .scroll-cue { display: none; }
   .cinema__video { display: none; }
+  /* Neutralize scroll-driven layer if .sda is ever present under reduced motion */
+  .sda .anim, .sda .mask-i, .sda .person.anim,
+  .sda .cinema--hero, .sda .float-card--a, .sda .float-card--b,
+  .sda .case--feature .case__media.cinema,
+  .sda .bg-bloom--violet, .sda .bg-bloom--lime,
+  .sda .footer__wordmark, .sda .process__line, .sda .scroll-rail__fill {
+    animation: none !important; opacity: 1 !important; transform: none !important;
+  }
+  .sda .process__line, .sda .scroll-rail__fill { transform: scaleX(1) !important; }
 }
